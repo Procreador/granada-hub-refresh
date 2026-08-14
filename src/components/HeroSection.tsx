@@ -1,4 +1,4 @@
-import { Phone, MessageCircle, MapPin } from "lucide-react";
+import { Phone, MessageCircle, MapPin, Truck } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 
 const HeroSection = () => {
@@ -23,7 +23,7 @@ const HeroSection = () => {
         </p>
 
         {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 mb-16">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 mb-16">
           {/* Auxilio Ahora - WhatsApp + Llamada */}
           <div className="flex rounded-lg overflow-hidden shadow-glow">
             <a
@@ -43,6 +43,15 @@ const HeroSection = () => {
               WhatsApp
             </a>
           </div>
+          <a
+            href="https://pareidoliauniversal.com/gruasgirona/formulario/index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-eco text-eco-foreground px-6 py-4 rounded-lg font-body font-bold text-lg flex items-center gap-3 hover:opacity-90 transition-opacity shadow-glow"
+          >
+            <Truck className="w-5 h-5" />
+            RETIRAR O TASAR VEHÍCULO
+          </a>
           <a
             href="#servicios"
             className="bg-secondary text-secondary-foreground px-6 py-4 rounded-lg font-body font-semibold text-lg flex items-center gap-3 hover:bg-secondary/80 transition-colors"
