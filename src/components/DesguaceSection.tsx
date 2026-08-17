@@ -23,14 +23,27 @@ const DesguaceSection = () => {
     <section id="desguace" className="py-24 bg-background">
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-          {/* Left - Image */}
-          <div className="relative rounded-2xl overflow-hidden shadow-card">
-            <img
-              src={cartelImg}
-              alt="Retirada de vehículos abandonados - Compromiso medioambiental"
-              className="w-full h-auto"
-              loading="lazy"
-            />
+          {/* Left - Video and environmental message */}
+          <div className="space-y-6 self-start">
+            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-card bg-card">
+              <iframe
+                className="absolute inset-0 w-full h-full"
+                src="https://www.youtube-nocookie.com/embed/MYuczXok8Y4"
+                title="La importancia de retirar vehículos abandonados"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+            <div className="relative rounded-2xl overflow-hidden shadow-card">
+              <img
+                src={cartelImg}
+                alt="Retirada de vehículos abandonados - Compromiso medioambiental"
+                className="w-full h-auto"
+                loading="lazy"
+              />
+            </div>
           </div>
 
           {/* Right - Content */}
