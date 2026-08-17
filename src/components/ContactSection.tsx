@@ -58,6 +58,20 @@ const ContactSection = () => {
                 <p className="font-body text-lg text-foreground">Granada y área metropolitana</p>
               </div>
             </div>
+
+            <div className="overflow-hidden rounded-xl border border-border bg-card shadow-lg">
+              <div className="aspect-video">
+                <iframe
+                  className="h-full w-full"
+                  src="https://www.youtube-nocookie.com/embed/euejAhFwyRI"
+                  title="Conoce Grúas Girona"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              </div>
+            </div>
           </div>
 
           {/* Form */}
