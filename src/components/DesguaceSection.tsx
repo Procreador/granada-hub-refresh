@@ -7,7 +7,7 @@ const steps = [
   { icon: FileText, step: "01", title: "Envía foto y matrícula", desc: "Foto del vehículo y número de matrícula por nuestro chat o formulario." },
   { icon: ClipboardCheck, step: "02", title: "Gestión documental", desc: "Tramitamos la descontaminación y baja definitiva en la DGT. Recibirás la baja en PDF en tu móvil." },
   { icon: FileText, step: "03", title: "Baja Definitiva", desc: "TRAMITAMOS LA DESCONTAMINACION Y BAJA DEFINITIVA Únicamente" },
-  { icon: Phone, step: "04", title: "Contacto y Gestión", desc: "Tlf: 958560130 ó 627238136 CONTACTO DIRECTO DE 8 A 21H TRAMITACIÓN BAJA DEFINITIVA SOLO CON DNI, ADEMÁS DE GESTIONAR EMBARGOS, HERENCIAS SIN COSTE ALGUNO. NO GASTE EL DINERO EN NOTARIOS O GESTIÓN...." },
+  { icon: Phone, step: "04", title: "Contacto y Gestión", desc: "Tlf: 958 560 130 · CONTACTO DIRECTO DE 8 A 21H TRAMITACIÓN BAJA DEFINITIVA SOLO CON DNI, ADEMÁS DE GESTIONAR EMBARGOS, HERENCIAS SIN COSTE ALGUNO. NO GASTE EL DINERO EN NOTARIOS O GESTIÓN...." },
 ];
 
 const vehicleTypes = [

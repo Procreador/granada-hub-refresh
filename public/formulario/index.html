@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grúas Girona · Retirada y tasación de vehículos</title>
+<style>
+:root{
+  --blue:#083A78;
+  --blue2:#0B5CB8;
+  --yellow:#F4D21F;
+  --ink:#102033;
+  --muted:#65758A;
+  --bg:#F4F7FB;
+  --card:#FFFFFF;
+  --ok:#0A7A49;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.4;
+}
+.hero{
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  color:white;padding:28px 18px 34px;
+}
+.wrap{max-width:760px;margin:auto}
+.brand{font-weight:900;letter-spacing:.06em;font-size:22px}
+.tag{display:inline-block;margin-top:10px;background:var(--yellow);color:#111;padding:7px 11px;border-radius:999px;font-weight:800;font-size:13px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.03;margin:18px 0 12px}
+.hero p{font-size:18px;max-width:650px;margin:0}
+.trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.trust span{background:rgba(255,255,255,.13);padding:8px 10px;border-radius:10px;font-size:14px}
+main{padding:20px 14px 50px}
+.card{
+  background:var(--card);border-radius:18px;padding:22px;
+  box-shadow:0 12px 36px rgba(19,46,79,.10);
+  margin-top:-22px;
+}
+.step{font-size:13px;font-weight:800;color:var(--blue2);text-transform:uppercase;letter-spacing:.06em}
+h2{font-size:25px;margin:6px 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:14px}
+.field.full{grid-column:1/-1}
+label{display:block;font-weight:750;margin-bottom:6px}
+input,select,textarea{
+  width:100%;border:1px solid #CFD8E5;border-radius:11px;
+  padding:13px 12px;font-size:16px;background:white;color:var(--ink);
+}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(11,92,184,.14);border-color:var(--blue2)}
+.note{background:#EDF6FF;border-left:4px solid var(--blue2);padding:12px 13px;border-radius:9px;font-size:14px;margin:4px 0 18px}
+.consent{display:flex;gap:9px;align-items:flex-start;margin:16px 0;font-size:13px;color:var(--muted)}
+.consent input{width:auto;margin-top:3px}
+button,.call{
+  display:block;width:100%;border:0;border-radius:12px;padding:15px 16px;
+  font-size:17px;font-weight:900;text-align:center;text-decoration:none;cursor:pointer;
+}
+button{background:#16A464;color:#fff}
+button:hover{filter:brightness(.96)}
+.call{margin-top:10px;background:var(--yellow);color:#111}
+.result{display:none;margin-top:16px;background:#ECFAF3;color:#075C38;padding:14px;border-radius:12px;font-weight:700}
+.small{font-size:12px;color:var(--muted);margin-top:14px}
+.sep{height:1px;background:#E5EAF1;margin:22px 0}
+.bullets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.bullets div{background:#F7F9FC;border:1px solid #E6EBF2;border-radius:12px;padding:12px;font-size:14px}
+@media(max-width:620px){
+  .grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .bullets{grid-template-columns:1fr}
+  .hero{padding-top:22px}
+  .card{padding:18px}
+}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="wrap">
+    <a class="brand" href="../" style="color:inherit;text-decoration:none" aria-label="Volver a la página principal de Grúas Girona">GRÚAS GIRONA · INICIO</a>
+    <div class="tag">GRANADA Y PROVINCIA</div>
+    <h1>¿Quieres retirar o tasar tu vehículo?</h1>
+    <p>Cuéntanos lo imprescindible y envíanos la solicitud por WhatsApp ya preparada. Te contactaremos para confirmar la valoración y la recogida.</p>
+    <div class="trust">
+      <span>✓ Recogida de vehículos</span>
+      <span>✓ Baja definitiva</span>
+      <span>✓ Atención directa</span>
+    </div>
+  </div>
+</section>
+
+<main>
+<div class="wrap">
+  <section class="card">
+    <div class="step">Solicitud rápida · 1–2 minutos</div>
+    <h2>Datos del vehículo</h2>
+
+    <form id="leadForm">
+      <div class="grid">
+        <div class="field">
+          <label for="tipo">¿Qué necesitas?</label>
+          <select id="tipo" required>
+            <option value="">Selecciona</option>
+            <option>Retirada y baja definitiva</option>
+            <option>Tasación del vehículo</option>
+            <option>Retirada + tasación</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="ubicacion">¿Dónde está el vehículo?</label>
+          <input id="ubicacion" required placeholder="Municipio / zona">
+        </div>
+
+        <div class="field">
+          <label for="marca">Marca y modelo</label>
+          <input id="marca" required placeholder="Ej. Seat León">
+        </div>
+
+        <div class="field">
+          <label for="anio">Año aproximado</label>
+          <input id="anio" inputmode="numeric" placeholder="Ej. 2014">
+        </div>
+
+        <div class="field">
+          <label for="estado">Estado actual</label>
+          <select id="estado" required>
+            <option value="">Selecciona</option>
+            <option>Arranca y puede moverse</option>
+            <option>No arranca</option>
+            <option>Accidentado / siniestrado</option>
+            <option>Abandonado o parado mucho tiempo</option>
+            <option>Otro</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="acceso">Acceso para la grúa</label>
+          <select id="acceso" required>
+            <option value="">Selecciona</option>
+            <option>Fácil acceso desde la calle</option>
+            <option>Garaje / parking</option>
+            <option>Campo / camino</option>
+            <option>Acceso complicado</option>
+            <option>No lo sé</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label for="detalle">Algo importante que debamos saber</label>
+          <textarea id="detalle" placeholder="Daños, ruedas bloqueadas, falta documentación, ubicación especial…"></textarea>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+      <div class="step">Tus datos</div>
+
+      <div class="grid">
+        <div class="field">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" required inputmode="tel" autocomplete="tel" placeholder="6XX XXX XXX">
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Fotos:</strong> al abrirse WhatsApp, añade 3–5 fotos actuales del vehículo. Nos ayudarán a valorar y organizar la retirada más rápido.
+      </div>
+
+      <label class="consent">
+        <input id="consent" type="checkbox" required>
+        <span>Acepto enviar estos datos voluntariamente a Grúas Girona mediante WhatsApp para gestionar mi solicitud.</span>
+      </label>
+
+      <button type="submit">Continuar por WhatsApp</button>
+      <a class="call" href="tel:+34958560130">¿Es urgente? Llamar al 958 560 130</a>
+
+      <div id="result" class="result">Solicitud preparada. Confirma el envío en WhatsApp.</div>
+      <div class="small">El formulario no almacena los datos: prepara el mensaje en WhatsApp. Debes pulsar «Enviar» allí para finalizar.</div>
+    </form>
+
+
+  </section>
+</div>
+</main>
+
+<script>
+document.getElementById('leadForm').addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const v = id => document.getElementById(id).value.trim();
+  const msg =
+`SOLICITUD WEB – RETIRADA / TASACIÓN
+
+Hola Grúas Girona. Quiero solicitar información.
+
+*TIPO DE SOLICITUD*
+${v('tipo')}
+
+*VEHÍCULO*
+Marca/modelo: ${v('marca')}
+Año aprox.: ${v('anio') || 'No indicado'}
+Estado: ${v('estado')}
+Ubicación: ${v('ubicacion')}
+Acceso grúa: ${v('acceso')}
+
+*OBSERVACIONES*
+${v('detalle') || 'Sin observaciones'}
+
+*CONTACTO*
+Nombre: ${v('nombre')}
+Teléfono: ${v('telefono')}
+
+Voy a adjuntar fotos del vehículo a continuación.`;
+
+  const url = 'https://wa.me/34627238138?text=' + encodeURIComponent(msg);
+  document.getElementById('result').style.display = 'block';
+  setTimeout(()=>{ window.location.href = url; }, 250);
+});
+</script>
+</body>
+</html>

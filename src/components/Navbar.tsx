@@ -51,14 +51,14 @@ const Navbar = () => {
         </div>
 
         {/* Mobile toggle */}
-        <button onClick={() => setOpen(!open)} className="md:hidden text-foreground">
+        <button onClick={() => setOpen(!open)} aria-label={open ? "Cerrar menú" : "Abrir menú"} aria-expanded={open} aria-controls="mobile-menu" className="md:hidden text-foreground">
           {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden bg-background border-t border-border px-4 pb-4 space-y-3">
+        <div id="mobile-menu" className="md:hidden bg-background border-t border-border px-4 pb-4 space-y-3">
           {NAV_LINKS.map((link, index) => (
             <a
               key={link.href}

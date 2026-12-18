@@ -27,7 +27,7 @@ const HeroSection = () => {
           {/* Auxilio Ahora - WhatsApp + Llamada */}
           <div className="flex rounded-lg overflow-hidden shadow-glow">
             <a
-              href="tel:+34627238138"
+              href="tel:+34958560130"
               className="gradient-primary text-primary-foreground px-6 py-4 font-body font-bold text-lg flex items-center gap-3 hover:opacity-90 transition-opacity"
             >
               <Phone className="w-5 h-5" />
@@ -44,9 +44,7 @@ const HeroSection = () => {
             </a>
           </div>
           <a
-            href="https://pareidoliauniversal.com/gruasgirona/formulario/index.html"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="./formulario/index.html"
             className="bg-eco text-eco-foreground px-6 py-4 rounded-lg font-body font-bold text-lg flex items-center gap-3 hover:opacity-90 transition-opacity shadow-glow"
           >
             <Truck className="w-5 h-5" />

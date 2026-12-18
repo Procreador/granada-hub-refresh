@@ -1,9 +1,18 @@
-import { Phone, Mail, MapPin } from "lucide-react";
+import { Phone, MapPin } from "lucide-react";
+import type { FormEvent } from "react";
+import { contactUrl } from "@/lib/contact";
 import whatsappImg from "@/assets/whatsapp-logo_cuadrado.jpg";
 
 const ContactSection = () => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+    const url = contactUrl(new FormData(form));
+    if (url) window.location.assign(url);
+  };
   return (
-    <section id="contacto" className="py-24 bg-background">
+    <section id="contacto" className="scroll-mt-20 py-24 bg-background">
       <div className="container mx-auto px-4 max-w-6xl">
         <p className="font-body text-sm tracking-[0.3em] uppercase text-primary font-medium mb-2 text-center">
           Contacto
@@ -41,16 +50,6 @@ const ContactSection = () => {
 
             <div className="flex items-start gap-4">
               <div className="bg-secondary w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0">
-                <Mail className="w-5 h-5 text-secondary-foreground" />
-              </div>
-              <div>
-                <p className="font-body text-sm text-muted-foreground">Email</p>
-                <p className="font-body text-lg text-foreground">contacto@gruasgirona.com</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <div className="bg-secondary w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0">
                 <MapPin className="w-5 h-5 text-secondary-foreground" />
               </div>
               <div>
@@ -76,38 +75,35 @@ const ContactSection = () => {
 
           {/* Form */}
           <form 
-            action="https://formsubmit.co/contacto@gruasgirona.com" 
-            method="POST" 
+            onSubmit={handleSubmit}
             className="space-y-4"
           >
-            {/* Campos ocultos de configuración de FormSubmit */}
-            <input type="hidden" name="_subject" value="Nuevo mensaje de la web - Grúas Girona!" />
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="hidden" name="_template" value="table" />
-
+            <label htmlFor="contact-name" className="block font-body font-medium text-foreground">Nombre</label>
             <input
               type="text"
-              name="Nombre"
+              name="Nombre" id="contact-name" autoComplete="name" maxLength={100}
               required
               placeholder="Nombre"
               className="w-full bg-card border border-border rounded-lg px-4 py-3 font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
             />
+            <label htmlFor="contact-phone" className="block font-body font-medium text-foreground">Teléfono</label>
             <input
               type="tel"
-              name="Telefono"
+              name="Telefono" id="contact-phone" autoComplete="tel" maxLength={25}
               required
               placeholder="Teléfono"
               className="w-full bg-card border border-border rounded-lg px-4 py-3 font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
             />
+            <label htmlFor="contact-email" className="block font-body font-medium text-foreground">Email (opcional)</label>
             <input
               type="email"
-              name="Email"
-              required
+              name="Email" id="contact-email" autoComplete="email" maxLength={200}
               placeholder="Email"
               className="w-full bg-card border border-border rounded-lg px-4 py-3 font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
             />
+            <label htmlFor="contact-vehicle" className="block font-body font-medium text-foreground">Tipo de vehículo</label>
             <select 
-              name="Tipo de Vehiculo"
+              name="Tipo de Vehiculo" id="contact-vehicle"
               className="w-full bg-card border border-border rounded-lg px-4 py-3 font-body text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
             >
               <option value="No especificado">Tipo de vehículo</option>
@@ -118,18 +114,24 @@ const ContactSection = () => {
               <option value="Maquinaria">Maquinaria</option>
               <option value="Otro">Otro</option>
             </select>
+            <label htmlFor="contact-message" className="block font-body font-medium text-foreground">Mensaje</label>
             <textarea
-              name="Mensaje"
+              name="Mensaje" id="contact-message" maxLength={1000}
               required
               placeholder="Mensaje"
               rows={4}
               className="w-full bg-card border border-border rounded-lg px-4 py-3 font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary resize-none"
             />
+            <label className="flex items-start gap-3 text-sm text-foreground">
+              <input type="checkbox" name="consent" required className="mt-1 h-5 w-5 shrink-0 accent-primary" />
+              <span>Acepto compartir estos datos con Grúas Girona mediante WhatsApp para gestionar mi solicitud.</span>
+            </label>
+            <p className="font-body text-sm text-muted-foreground">Se abrirá WhatsApp con el mensaje preparado. Pulsa «Enviar» allí para finalizar. La web no almacena los datos del formulario.</p>
             <button
               type="submit"
               className="w-full gradient-primary text-primary-foreground py-4 rounded-lg font-body font-bold text-lg shadow-glow hover:opacity-90 transition-opacity"
             >
-              Enviar solicitud
+              Continuar por WhatsApp
             </button>
           </form>
         </div>
